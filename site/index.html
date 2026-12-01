@@ -6,15 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="AI coding standards shipped like a dependency. Version-locked, integrity-verified, signed, and routed by role and stack version. Emits AGENTS.md plus native config for seven AI coding tools."
+      content="One llm/ folder for your AI coding rules, agents, skills and guardrails, synced to AGENTS.md plus native config for seven AI coding tools, with a CI check that fails on drift."
     />
-    <meta property="og:title" content="Bluetemberg — AI coding standards, shipped like a dependency" />
+    <meta property="og:title" content="Bluetemberg — one llm/ folder, native in every AI coding tool" />
     <meta
       property="og:description"
-      content="AI coding standards shipped like a dependency. Version-locked, integrity-verified, signed, and routed by role and stack version. Emits AGENTS.md, Cursor rules, and more."
+      content="Write AI coding rules once in llm/. bluetemberg sync emits AGENTS.md, Cursor rules, Claude Code, Copilot and more; sync --check fails CI on drift."
     />
     <meta property="og:type" content="website" />
-    <title>Bluetemberg — AI coding standards, shipped like a dependency</title>
+    <title>Bluetemberg — one llm/ folder, native in every AI coding tool</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -853,9 +853,9 @@
         <ul class="nav-links">
           <li class="nav-anchor"><a href="#quickstart">quickstart</a></li>
           <li class="nav-anchor"><a href="#how">how</a></li>
-          <li class="nav-anchor"><a href="#routing">routing</a></li>
           <li class="nav-anchor"><a href="#security">security</a></li>
           <li class="nav-anchor"><a href="#research">research</a></li>
+          <li class="nav-anchor"><a href="#routing">routing</a></li>
           <li><a href="https://prototypdigital.github.io/bluetemberg-packs/">packs</a></li>
           <li><a href="https://github.com/prototypdigital/bluetemberg/wiki">docs</a></li>
           <li><a href="https://github.com/prototypdigital/bluetemberg">github</a></li>
@@ -867,13 +867,17 @@
       <!-- HERO -->
       <section class="hero">
         <div class="container">
-          <p class="hero-eyebrow">Distribution for AI coding standards</p>
-          <h1 class="hero-headline">AI coding standards,<br /><em>shipped like a dependency.</em></h1>
+          <p class="hero-eyebrow">Sync for AI coding config</p>
+          <h1 class="hero-headline">Write it once in llm/,<br /><em>native in every tool.</em></h1>
           <p class="hero-sub">
-            Rules, agents, skills and guardrails as versioned npm packs — integrity-checked and
-            signature-verified on install,
-            <strong>routed to the right engineer and the right stack version.</strong>
-            Written into native config for seven AI coding tools.
+            Rules, agents, skills, guardrails and MCP servers as plain Markdown in one folder.
+            <code>bluetemberg sync</code> writes <code>AGENTS.md</code> plus each tool's native config for
+            seven AI coding tools, and
+            <strong
+              ><code style="white-space: nowrap">sync --check</code> fails CI the moment a generated file
+              drifts.</strong
+            >
+            Versioned, verified packs are there when content has to travel between repos.
           </p>
           <div class="badges">
             <a href="https://www.npmjs.com/package/bluetemberg">
@@ -902,7 +906,7 @@
       <section class="install" id="quickstart">
         <div class="container">
           <p class="section-label">Try it in 5 minutes</p>
-          <h2 class="section-title">One existing project. <em>Four commands, nothing to write.</em></h2>
+          <h2 class="section-title">One existing project. <em>One source, every tool.</em></h2>
           <div class="qs">
             <div class="qs-head">
               <span class="qs-path"
@@ -910,8 +914,8 @@
               >
               <button
                 class="copy-btn"
-                data-copy="npx bluetemberg init --non-interactive --profile frontend --platforms claude,cursor --omit-github&#10;npx bluetemberg install&#10;npx bluetemberg sync&#10;npx bluetemberg detect"
-                aria-label="Copy the four quickstart commands"
+                data-copy="npx bluetemberg init --non-interactive --profile frontend --platforms claude,cursor --omit-github&#10;npx bluetemberg sync&#10;npx bluetemberg sync --check"
+                aria-label="Copy the three quickstart commands"
               >
                 Copy
               </button>
@@ -924,39 +928,35 @@
                   <span class="nw">--omit-github</span></code
                 >
                 <span class="qs-note"
-                  >Detects your stacks and writes <code>bluetemberg.config.json</code> plus
-                  <code>llm/packages.json</code>: the packs the profile preselects, with semver ranges. Pick
-                  the profile closest to your role — <code>backend</code>, <code>fullstack</code>,
-                  <code>devops</code>…</span
-                >
-              </li>
-              <li class="qs-step">
-                <code class="qs-cmd"><span class="prompt">$</span>npx bluetemberg install</code>
-                <span class="qs-note"
-                  >Downloads each pack and refuses it unless its SHA-512 and npm registry signature check out.
-                  Pins exact versions in <code>llm/packages-lock.json</code>.</span
+                  >Writes <code>bluetemberg.config.json</code>, <code>AGENTS.md</code>,
+                  <code>CLAUDE.md</code> and the <code>llm/</code> folder. Put your own rules in
+                  <code>llm/rules/</code>, agents in <code>llm/agents/</code>, skills in
+                  <code>llm/skills/</code>.</span
                 >
               </li>
               <li class="qs-step">
                 <code class="qs-cmd"><span class="prompt">$</span>npx bluetemberg sync</code>
                 <span class="qs-note"
-                  >Writes <code>.claude/</code> and <code>.cursor/</code> in each tool's own format — only the
-                  rules whose stack range matches the versions in your lockfile.</span
+                  >Writes <code>.claude/</code>, <code>.cursor/</code> and <code>AGENTS.md</code> from
+                  <code>llm/</code>, each in the tool's own format, with every rule's path scope
+                  translated.</span
                 >
               </li>
               <li class="qs-step">
-                <code class="qs-cmd"><span class="prompt">$</span>npx bluetemberg detect</code>
+                <code class="qs-cmd"><span class="prompt">$</span>npx bluetemberg sync --check</code>
                 <span class="qs-note"
-                  >Shows the stacks and versions it found and whether guidance covers them. Ask about any rule
-                  with <code>npx bluetemberg why &lt;rule&gt;</code>.</span
+                  >What CI runs. Exits 1 when a generated file was hand-edited, is missing, or outlived its
+                  source; add <code>--diff</code> to see what changed.</span
                 >
               </li>
             </ol>
           </div>
           <p class="install-note">
-            Commit the generated files; run <code>npx bluetemberg sync --check</code> in CI to catch drift.
-            Remove it all with <code>npx bluetemberg uninstall</code>. Walked through on 0.20.0 with a
-            Next.js&nbsp;15 app. &nbsp;<a
+            Commit the generated files and add <code>npx bluetemberg sync --check</code> to the CI you already
+            have; bluetemberg never writes workflow files. The profile also lists starter packs in
+            <code>llm/packages.json</code>: <code>npx bluetemberg install</code> fetches them and refuses any
+            whose SHA-512 or registry signature fails. Remove it all with
+            <code>npx bluetemberg uninstall</code>. &nbsp;<a
               href="https://github.com/prototypdigital/bluetemberg/wiki/Quickstart"
               >Full walkthrough →</a
             >
@@ -1035,109 +1035,33 @@
       <section class="steps" id="how">
         <div class="container">
           <p class="section-label">How it works</p>
-          <h2 class="section-title">
-            Standards install like dependencies. <em>Every tool reads them natively.</em>
-          </h2>
+          <h2 class="section-title">One source in your repo. <em>Every tool reads it natively.</em></h2>
           <div class="steps-grid">
             <div class="step">
-              <span class="step-num">01 / CHOOSE</span>
-              <span class="step-title">Pick a profile</span>
+              <span class="step-num">01 / WRITE</span>
+              <span class="step-title">Plain Markdown in llm/</span>
               <span class="step-desc"
-                >A profile preselects the packs for a role. Stack-specific packs are preselected only when
-                their stack is in the project.</span
+                >Rules, agents, skills, guardrails and MCP servers live in one folder, reviewed in PRs like
+                any other code. Shared packs merge in underneath; a local file always wins.</span
               >
             </div>
             <div class="step">
-              <span class="step-num">02 / INSTALL</span>
-              <span class="step-title">Verified on arrival</span>
-              <span class="step-desc"
-                >Packs come from npm with semver ranges and a lockfile. <code>install</code> checks SHA-512,
-                registry signatures and content before anything lands.</span
-              >
-            </div>
-            <div class="step">
-              <span class="step-num">03 / SYNC</span>
+              <span class="step-num">02 / SYNC</span>
               <span class="step-title">Native in every tool</span>
               <span class="step-desc"
-                ><code>sync</code> writes each tool's own format and paths, version-gated per stack.
-                <code>sync --check</code> fails CI on drift. Teammates can also get a zero-setup plugin.</span
+                ><code>sync</code> writes each tool's own format and paths: Cursor globs, Claude Code paths,
+                Copilot <code>applyTo</code>, Codex TOML agents, hooks for guardrails.</span
+              >
+            </div>
+            <div class="step">
+              <span class="step-num">03 / CHECK</span>
+              <span class="step-title">Drift fails CI</span>
+              <span class="step-desc"
+                ><code>sync --check</code> exits 1 on edited, missing or stale generated files, so what the
+                tools load always matches <code>llm/</code>.</span
               >
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- TARGETING — two routing axes: role + stack/version -->
-      <section class="targeting" id="routing">
-        <div class="container">
-          <p class="section-label">Version-aware routing</p>
-          <h2 class="section-title">
-            Two axes, not one. <em>Role decides who gets a rule. Stack decides which version of it.</em>
-          </h2>
-          <ul class="lanes">
-            <li class="lane">
-              <span class="lane-key">By role</span>
-              <span class="lane-val"
-                >Profiles match content to an engineer's work — frontend, backend, infra, design.
-                <strong
-                  >Each teammate gets the standards that apply to them, and none that don't.</strong
-                ></span
-              >
-            </li>
-            <li class="lane">
-              <span class="lane-key">By stack &amp; version</span>
-              <span class="lane-val"
-                >Tag a rule with a version range; <code>sync</code> delivers it only where it's correct —
-                resolving each stack's version from your config, lockfile, and dependencies.
-                <strong>A Payload&nbsp;2 rule never reaches a Payload&nbsp;3 repo.</strong></span
-              >
-            </li>
-            <li class="lane">
-              <span class="lane-key">Queryable</span>
-              <span class="lane-val"
-                ><code>detect</code> reports the stacks and versions it found; <code>coverage</code> checks
-                whether version-correct guidance exists; <code>why</code> explains why a rule is in or out,
-                and <code>why --diff</code> shows what a stack upgrade would change. All have
-                <code>--json</code> twins, and <code>bluetemberg mcp serve</code> exposes them to any agent
-                over MCP. <strong>Read-only — it answers, it never writes.</strong></span
-              >
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- AUDIENCES — humans + agents -->
-      <section class="audiences" id="audiences">
-        <div class="container">
-          <p class="section-label">Humans + agents</p>
-          <h2 class="section-title">Your team writes the standards. <em>So can their agents.</em></h2>
-          <ul class="lanes">
-            <li class="lane">
-              <span class="lane-key">Humans author</span>
-              <span class="lane-val"
-                >Rules, agents, and skills are plain Markdown in <code>llm/</code> —
-                <strong>owned by the team, reviewed in PRs, versioned with your code.</strong> Run the wizard,
-                pick a profile, done.</span
-              >
-            </li>
-            <li class="lane">
-              <span class="lane-key">Agents operate</span>
-              <span class="lane-val"
-                >Every command has a headless twin. <code>init --non-interactive</code> skips the wizard,
-                <code>sync --check</code> fails CI on drift, and <code>--help --json</code> exposes the whole
-                catalog. <strong>No keyboard required.</strong></span
-              >
-            </li>
-            <li class="lane">
-              <span class="lane-key">Agents author too</span>
-              <span class="lane-val"
-                >The <code>create-rule</code>, <code>create-skill</code> and <code>create-pack</code> skills
-                teach an agent the format. From 0.20.0, <code>bluetemberg draft</code> opens a draft for a
-                stack gap and checks its frontmatter, range and cited sources.
-                <strong>Only a human at a terminal can promote it.</strong></span
-              >
-            </li>
-          </ul>
         </div>
       </section>
 
@@ -1215,6 +1139,144 @@
             Claude Code Marketplace and <a href="https://agent-plugins.org">Agent Plugins 1.0</a>, so
             teammates can install the same packs with no local bluetemberg.
           </p>
+        </div>
+      </section>
+
+      <!-- COMPARISON -->
+      <section class="compare">
+        <div class="container">
+          <p class="section-label">bluetemberg vs. a shared AGENTS.md</p>
+          <h2 class="section-title">A file in a repo isn't infrastructure.</h2>
+          <!-- Desktop: side-by-side comparison table -->
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>&nbsp;</th>
+                <th>Shared AGENTS.md</th>
+                <th>Bluetemberg</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-label">Multi-tool</td>
+                <td class="dim">one file, one format</td>
+                <td class="win">7 tools, native formats</td>
+              </tr>
+              <tr>
+                <td class="row-label">Drift check</td>
+                <td class="dim">none</td>
+                <td class="win"><code>sync --check</code> fails CI</td>
+              </tr>
+              <tr>
+                <td class="row-label">Versioning</td>
+                <td class="dim">git history</td>
+                <td class="win">semver ranges + lockfile</td>
+              </tr>
+              <tr>
+                <td class="row-label">Integrity</td>
+                <td class="dim">none</td>
+                <td class="win">SHA-512 + registry signature, host-pinned</td>
+              </tr>
+              <tr>
+                <td class="row-label">Provenance</td>
+                <td class="dim">whatever the model knows</td>
+                <td class="win">verified vs. primary sources</td>
+              </tr>
+              <tr>
+                <td class="row-label">Per-role config</td>
+                <td class="dim">manual copy-paste</td>
+                <td class="win">profiles, role-matched defaults</td>
+              </tr>
+              <tr>
+                <td class="row-label">Stack targeting</td>
+                <td class="dim">one file, every version</td>
+                <td class="win">version-gated at sync</td>
+              </tr>
+              <tr>
+                <td class="row-label">Onboarding</td>
+                <td class="dim">clone &amp; copy files</td>
+                <td class="win">install, or zero-setup plugin</td>
+              </tr>
+            </tbody>
+          </table>
+          <!-- Mobile: stacked before/after list (replaces the table on small screens) -->
+          <div class="compare-list">
+            <div class="compare-row">
+              <span class="compare-label">Multi-tool</span>
+              <span class="compare-old">one file, one format</span>
+              <span class="compare-new">7 tools, native formats</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-label">Drift check</span>
+              <span class="compare-old">none</span>
+              <span class="compare-new"><code>sync --check</code> fails CI</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-label">Versioning</span>
+              <span class="compare-old">git history</span>
+              <span class="compare-new">semver ranges + lockfile</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-label">Integrity</span>
+              <span class="compare-old">none</span>
+              <span class="compare-new">SHA-512 + registry signature, host-pinned</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-label">Provenance</span>
+              <span class="compare-old">whatever the model knows</span>
+              <span class="compare-new">verified vs. primary sources</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-label">Per-role config</span>
+              <span class="compare-old">manual copy-paste</span>
+              <span class="compare-new">profiles, role-matched defaults</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-label">Stack targeting</span>
+              <span class="compare-old">one file, every version</span>
+              <span class="compare-new">version-gated at sync</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-label">Onboarding</span>
+              <span class="compare-old">clone &amp; copy files</span>
+              <span class="compare-new">install, or zero-setup plugin</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDIENCES — humans + agents -->
+      <section class="audiences" id="audiences">
+        <div class="container">
+          <p class="section-label">Humans + agents</p>
+          <h2 class="section-title">Your team writes the standards. <em>So can their agents.</em></h2>
+          <ul class="lanes">
+            <li class="lane">
+              <span class="lane-key">Humans author</span>
+              <span class="lane-val"
+                >Rules, agents, and skills are plain Markdown in <code>llm/</code> —
+                <strong>owned by the team, reviewed in PRs, versioned with your code.</strong> Run the wizard,
+                pick a profile, done.</span
+              >
+            </li>
+            <li class="lane">
+              <span class="lane-key">Agents operate</span>
+              <span class="lane-val"
+                >Every command has a headless twin. <code>init --non-interactive</code> skips the wizard,
+                <code>sync --check</code> fails CI on drift, and <code>--help --json</code> exposes the whole
+                catalog. <strong>No keyboard required.</strong></span
+              >
+            </li>
+            <li class="lane">
+              <span class="lane-key">Agents author too</span>
+              <span class="lane-val"
+                >The <code>create-rule</code>, <code>create-skill</code> and <code>create-pack</code> skills
+                teach an agent the format. From 0.20.0, <code>bluetemberg draft</code> opens a draft for a
+                stack gap and checks its frontmatter, range and cited sources.
+                <strong>Only a human at a terminal can promote it.</strong></span
+              >
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -1342,96 +1404,42 @@
         </div>
       </section>
 
-      <!-- COMPARISON -->
-      <section class="compare">
+      <!-- TARGETING — two routing axes: role + stack/version -->
+      <section class="targeting" id="routing">
         <div class="container">
-          <p class="section-label">bluetemberg vs. a shared AGENTS.md</p>
-          <h2 class="section-title">A file in a repo isn't infrastructure.</h2>
-          <!-- Desktop: side-by-side comparison table -->
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>&nbsp;</th>
-                <th>Shared AGENTS.md</th>
-                <th>Bluetemberg</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="row-label">Versioning</td>
-                <td class="dim">git history</td>
-                <td class="win">semver ranges + lockfile</td>
-              </tr>
-              <tr>
-                <td class="row-label">Integrity</td>
-                <td class="dim">none</td>
-                <td class="win">SHA-512, ECDSA-signed, host-pinned</td>
-              </tr>
-              <tr>
-                <td class="row-label">Provenance</td>
-                <td class="dim">whatever the model knows</td>
-                <td class="win">verified vs. primary sources</td>
-              </tr>
-              <tr>
-                <td class="row-label">Per-role config</td>
-                <td class="dim">manual copy-paste</td>
-                <td class="win">profiles, role-matched defaults</td>
-              </tr>
-              <tr>
-                <td class="row-label">Stack targeting</td>
-                <td class="dim">one file, every version</td>
-                <td class="win">version-gated at sync</td>
-              </tr>
-              <tr>
-                <td class="row-label">Multi-tool</td>
-                <td class="dim">one file, one format</td>
-                <td class="win">7 tools, native formats</td>
-              </tr>
-              <tr>
-                <td class="row-label">Onboarding</td>
-                <td class="dim">clone &amp; copy files</td>
-                <td class="win">install, or zero-setup plugin</td>
-              </tr>
-            </tbody>
-          </table>
-          <!-- Mobile: stacked before/after list (replaces the table on small screens) -->
-          <div class="compare-list">
-            <div class="compare-row">
-              <span class="compare-label">Versioning</span>
-              <span class="compare-old">git history</span>
-              <span class="compare-new">semver ranges + lockfile</span>
-            </div>
-            <div class="compare-row">
-              <span class="compare-label">Integrity</span>
-              <span class="compare-old">none</span>
-              <span class="compare-new">SHA-512, ECDSA-signed, host-pinned</span>
-            </div>
-            <div class="compare-row">
-              <span class="compare-label">Provenance</span>
-              <span class="compare-old">whatever the model knows</span>
-              <span class="compare-new">verified vs. primary sources</span>
-            </div>
-            <div class="compare-row">
-              <span class="compare-label">Per-role config</span>
-              <span class="compare-old">manual copy-paste</span>
-              <span class="compare-new">profiles, role-matched defaults</span>
-            </div>
-            <div class="compare-row">
-              <span class="compare-label">Stack targeting</span>
-              <span class="compare-old">one file, every version</span>
-              <span class="compare-new">version-gated at sync</span>
-            </div>
-            <div class="compare-row">
-              <span class="compare-label">Multi-tool</span>
-              <span class="compare-old">one file, one format</span>
-              <span class="compare-new">7 tools, native formats</span>
-            </div>
-            <div class="compare-row">
-              <span class="compare-label">Onboarding</span>
-              <span class="compare-old">clone &amp; copy files</span>
-              <span class="compare-new">install, or zero-setup plugin</span>
-            </div>
-          </div>
+          <p class="section-label">Version-aware routing</p>
+          <h2 class="section-title">
+            Two axes, not one. <em>Role decides who gets a rule. Stack decides which version of it.</em>
+          </h2>
+          <ul class="lanes">
+            <li class="lane">
+              <span class="lane-key">By role</span>
+              <span class="lane-val"
+                >Profiles match content to an engineer's work — frontend, backend, infra, design.
+                <strong
+                  >Each teammate gets the standards that apply to them, and none that don't.</strong
+                ></span
+              >
+            </li>
+            <li class="lane">
+              <span class="lane-key">By stack &amp; version</span>
+              <span class="lane-val"
+                >Tag a rule with a version range; <code>sync</code> delivers it only where it's correct —
+                resolving each stack's version from your config, lockfile, and dependencies.
+                <strong>A Payload&nbsp;2 rule never reaches a Payload&nbsp;3 repo.</strong></span
+              >
+            </li>
+            <li class="lane">
+              <span class="lane-key">Queryable</span>
+              <span class="lane-val"
+                ><code>detect</code> reports the stacks and versions it found; <code>coverage</code> checks
+                whether version-correct guidance exists; <code>why</code> explains why a rule is in or out,
+                and <code>why --diff</code> shows what a stack upgrade would change. All have
+                <code>--json</code> twins, and <code>bluetemberg mcp serve</code> exposes them to any agent
+                over MCP. <strong>Read-only — it answers, it never writes.</strong></span
+              >
+            </li>
+          </ul>
         </div>
       </section>
 

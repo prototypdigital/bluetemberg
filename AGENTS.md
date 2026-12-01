@@ -1,6 +1,6 @@
 # Bluetemberg
 
-Distributes AI coding standards as versioned, integrity-verified npm packs, routed by team profile and stack version, and emits `AGENTS.md` plus native config for Cursor, Claude Code, GitHub Copilot, Gemini CLI (Enterprise), Antigravity CLI, Devin Desktop (formerly Windsurf), and OpenAI Codex. This repo is the engine; all content lives in bluetemberg-packs.
+Syncs one `llm/` source of AI coding rules, agents, skills and guardrails to `AGENTS.md` plus native config for Cursor, Claude Code, GitHub Copilot, Gemini CLI (Enterprise), Antigravity CLI, Devin Desktop (formerly Windsurf), and OpenAI Codex, with `sync --check` as the CI drift gate. Optional versioned, integrity-verified npm packs carry shared content (the distribution layer and draft/promote loop are frozen: fixes only). This repo is the engine; all pack content lives in bluetemberg-packs.
 
 ## Commands
 

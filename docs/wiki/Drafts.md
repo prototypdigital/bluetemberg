@@ -194,6 +194,8 @@ The PR is a **draft** labelled `needs-review`: a maintainer verifies it against 
 
 ## Not yet
 
+The draft/promote loop is frozen: bug and security fixes only, no new features, until a client repository updates its packs on its own. The item below stays planned but is not being worked on.
+
 Planned in [#197](https://github.com/prototypdigital/bluetemberg/issues/197):
 
 - An eval gate (M8): promotion requires a passing promptfoo eval when the rule ships one.

@@ -1,12 +1,18 @@
 # Why Bluetemberg
 
-AI coding standards, shipped like a dependency: version-locked, integrity-verified, signed, and routed to the right engineer and the right stack version. Installed with one command.
+One `llm/` folder for your AI coding rules, emitted to every tool your team uses, with a CI check that fails when the generated files drift.
 
-## The problem it solves
+## One source, every tool
+
+A team rarely uses one AI coding tool. One developer is in Cursor, another in Claude Code, review runs through Copilot, someone tries Codex. Each reads its own files: `.cursor/rules/*.mdc` with `globs`, `.claude/rules/` with `paths`, `.github/instructions/` with `applyTo`, `.codex/agents/*.toml`, hooks in four different JSON shapes. Kept by hand, those copies drift within weeks, and nobody notices until an assistant follows a rule that was fixed somewhere else.
+
+Bluetemberg keeps one source, `llm/`, in plain Markdown and JSON. `bluetemberg sync` writes every tool's files from it, translating path scopes and frontmatter, and `bluetemberg sync --check` in CI exits 1 when a generated file was hand-edited, is missing, or outlived its source. The source is reviewed in pull requests like any other code; the generated files are committed so everyone can see exactly what each tool loads.
+
+## When content has to travel between repos
 
 A team's AI coding rules usually start as a file someone wrote once. Then they spread: copied into a second repo, edited there, pasted into a third. Six months later there are five versions, nobody knows which is current, and a rule written for Payload 2 is quietly steering an agent in a Payload 3 codebase. Nothing says which copy is right, nothing checks that a copy was not altered on the way in, and nothing stops the wrong one from loading.
 
-That is a distribution problem, and the fix is the one every other kind of shared code already uses: publish the content as a versioned package, pin it, verify it on install, and let the consumer decide what applies to them.
+That is a distribution problem, and Bluetemberg's answer is optional. The fix is the one every other kind of shared code already uses: publish the content as a versioned package, pin it, verify it on install, and let the consumer decide what applies to them.
 
 ## What you get
 
@@ -16,11 +22,13 @@ That is a distribution problem, and the fix is the one every other kind of share
 - **Routing by stack version.** A rule tagged `stacks: { payload: '>=3 <4' }` is delivered only where the detected version satisfies it. This one is a hard exclusion, and sync lists every file it withheld so you can audit it; `bluetemberg why <rule>` explains any single decision.
 - **Routing by tool.** A pack that only works in one tool (a reviewer driven by Claude Code hooks) says so, and is neither preselected nor synced for the platforms it can't run on.
 - **Guardrails.** Declarative checks compiled into hooks the tool enforces, for the rules an assistant must not be able to skip.
-- **Native output for every tool.** The same source lands as `.cursor/rules`, `.claude/rules`, `.github/instructions`, `AGENTS.md` and the rest, each in the format that tool reads. This is a capability, not the point: as tools converge on `AGENTS.md`, the format matters less and the guarantees above matter more.
+- **Integrity, precisely.** The signature Bluetemberg checks is the npm registry's ECDSA signature over the tarball, verified against the registry's published keys. It proves the registry served the tarball it published; it is not a signature by the pack's author.
+
+> **Frozen for now.** The distribution layer (`install`, `add`, `update`, profiles and catalog routing) and the [draft/promote loop](Drafts) get bug and security fixes only, no new features, until a client repository updates its packs on its own. New work goes into sync.
 
 ## "But everything is converging on AGENTS.md."
 
-Good. A shared file solves the format. It does not give you a version, a hash, a per-role selection, or a way to keep a Payload 2 rule out of a Payload 3 repo. Bluetemberg emits `AGENTS.md` too, and answers who gets which rules, at which version, and how you know the content was not tampered with in transit.
+Good, and Bluetemberg writes it. `AGENTS.md` is one always-on file. Path-scoped rules, subagents, skills, MCP servers and hooks still live in each tool's own directory and format, so a shared `AGENTS.md` covers the part every tool agrees on and leaves the rest to copy-paste. Sync emits all of it from one source, folds rules into `AGENTS.md` only for the tools that read nothing else (Codex, Gemini CLI), and `sync --check` keeps the copies honest. For content shared across repos, packs add what a file cannot: a version, a hash, a per-role selection, and a way to keep a Payload 2 rule out of a Payload 3 repo.
 
 ## What lands in your repo stays yours
 
@@ -32,7 +40,7 @@ External sources (`bluetemberg source add`) follow the same discipline: a commun
 
 ## Kickoff and maintenance
 
-`init` is the kickoff: pick a profile and the tools you use, and it writes the config, the manifest, and the first set of files. `install` fetches and verifies the packs. `sync` is the maintenance loop: regenerate every tool's files from the source of truth, and in CI, `sync --check` fails the build when a generated file drifts from its source or outlives it.
+`init` is the kickoff: pick the tools you use (and a profile, if you want starter packs), and it writes the config, `AGENTS.md`, `CLAUDE.md` and the `llm/` folder. `install` fetches and verifies packs, when you use them. `sync` is the maintenance loop: regenerate every tool's files from the source of truth, and in CI, `sync --check` fails the build when a generated file drifts from its source or outlives it.
 
 ## What Bluetemberg does not do
 

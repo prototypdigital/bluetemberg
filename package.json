@@ -1,7 +1,7 @@
 {
   "name": "bluetemberg",
   "version": "0.20.1",
-  "description": "AI coding standards shipped like a dependency — version-locked, integrity-verified, signed, and routed by role and stack version. Emits AGENTS.md plus native config for Cursor, Claude Code, GitHub Copilot, Gemini CLI (Enterprise), Antigravity CLI, Devin Desktop (formerly Windsurf), and OpenAI Codex.",
+  "description": "One llm/ folder for AI coding rules, agents, skills and guardrails, synced to AGENTS.md plus native config for Cursor, Claude Code, GitHub Copilot, Gemini CLI (Enterprise), Antigravity CLI, Devin Desktop (formerly Windsurf) and OpenAI Codex, with a CI drift check. Optional versioned, integrity-verified packs.",
   "type": "module",
   "bin": {
     "bluetemberg": "./bin/cli.js"

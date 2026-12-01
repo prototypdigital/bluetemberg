@@ -4,6 +4,8 @@ The shortest working install: one existing project, four commands, nothing to wr
 
 You need Node.js 20+ and a project with a `package.json`. Commit or stash your work first so the diff is easy to read.
 
+**Only want the sync loop?** Packs are optional. After step 1, put your own rules in `llm/rules/`, agents in `llm/agents/` and skills in `llm/skills/<name>/SKILL.md`, run `npx bluetemberg sync`, commit the output, and add `npx bluetemberg sync --check` to CI (step 5). Skip step 2: sync warns about the profile's packs not being installed and carries on. Remove the entries from `llm/packages.json` to silence the warnings.
+
 ```mermaid
 flowchart LR
   A["init<br/>config + pack list"] --> B["install<br/>download + verify"]
