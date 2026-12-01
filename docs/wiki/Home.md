@@ -1,18 +1,22 @@
 # Bluetemberg
 
-AI coding standards, shipped like a dependency: version-locked, integrity-verified, signed, and routed to the right engineer and the right stack version. Emits `AGENTS.md` plus native config for Cursor, Claude Code, GitHub Copilot, Gemini CLI (Enterprise), Antigravity CLI, Devin Desktop (formerly Windsurf), and OpenAI Codex.
+One `llm/` folder for your AI coding rules, agents, skills and guardrails, emitted as `AGENTS.md` plus native config for Cursor, Claude Code, GitHub Copilot, Gemini CLI (Enterprise), Antigravity CLI, Devin Desktop (formerly Windsurf), and OpenAI Codex, with a CI check (`sync --check`) that fails when the generated files drift.
 
 ## What is Bluetemberg?
 
-Bluetemberg is an open-source CLI (published on npm as `bluetemberg`, MIT) that installs AI coding rules, agents, skills and guardrails from versioned npm packs into a project, verifies them on the way in, selects them by team profile and detected stack version, and writes them out in the format each tool reads. Your own content lives in `llm/` and always wins over a pack.
+Bluetemberg is an open-source CLI (published on npm as `bluetemberg`, MIT). You keep rules, agents, skills, guardrails and MCP servers as plain Markdown and JSON in `llm/`. `bluetemberg sync` writes each of them in the format every tool reads, with the native config around it (path scoping, MCP servers, guardrail hooks, Codex TOML agents), and `bluetemberg sync --check` in CI fails the build when a generated file was hand-edited, is missing, or outlived its source.
 
-Rules are self-contained Markdown files — the AI reads them directly, no cross-file dependencies. Sync writes each rule in the platform's own format and adds the native config around it (MCP servers, guardrail hooks, Codex TOML agents, skill provenance). `sync --check` in CI catches any drift before it ships.
+Rules are self-contained Markdown files — the AI reads them directly, no cross-file dependencies.
+
+Content that belongs in many repos can also come from versioned npm packs: `install` verifies each pack's SHA-512 integrity and npm registry signature, profiles preselect packs by role, and rules can be gated on the detected stack version. Your own `llm/` always wins over a pack.
+
+> **Frozen for now.** The distribution layer (`install`, `add`, `update`, profiles and catalog routing) and the [draft/promote loop](Drafts) get bug and security fixes only, no new features, until a client repository updates its packs on its own. New work goes into sync.
 
 If you're wondering why this exists or how it's different from maintaining platform configs by hand, start with [Why Bluetemberg](Why). To try it on a project, follow the [Quickstart](Quickstart): four commands, about five minutes.
 
 ## Quick links
 
-- [Why Bluetemberg](Why) — the distribution problem it solves and the guarantees it gives
+- [Why Bluetemberg](Why) — one source for every tool, and what packs add when content travels between repos
 - [Quickstart](Quickstart) — the shortest working install on an existing project, with the expected output
 - [Installation](Installation) — install from public npm (no auth or registry config)
 - [Commands](Commands) — full CLI reference

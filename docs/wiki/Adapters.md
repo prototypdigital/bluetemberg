@@ -87,6 +87,8 @@ The programmatic **`sync()`** API is **async** (it `await`s adapter modules).
 
 ## Roadmap (optional follow-ups)
 
+New engine work goes into sync. The distribution layer (`install`, `add`, `update`, profiles and catalog routing) and the [draft/promote loop](Drafts) are frozen, bug and security fixes only, until a client repository updates its packs on its own.
+
 - Richer validation for Cursor hook event names as Cursor’s schema stabilizes.
 - First-party adapter presets shipped as optional npm packages.
 

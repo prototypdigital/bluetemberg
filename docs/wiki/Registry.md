@@ -2,6 +2,8 @@
 
 The Community Rule Registry lets you install, share, and manage reusable rule packs published to npm.
 
+> **Frozen for now.** The distribution layer (`install`, `add`, `update`, profiles and catalog routing) and the [draft/promote loop](Drafts) get bug and security fixes only, no new features, until a client repository updates its packs on its own. New work goes into sync.
+
 ## Concepts
 
 A **rule pack** is an npm package that bundles vendor-neutral rules, agents, and/or skills in the standard `llm/` directory layout. Packs are installed into a local cache (`.bluetemberg/packs/`) and automatically included during sync — lower priority than local sources and `extends` entries.
